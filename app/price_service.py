@@ -38,12 +38,14 @@ class GoldPriceService:
     def set_rate(self, rate: Decimal) -> None:
         self._last_known_rate = rate.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         self._last_fetched_at = datetime.now(timezone.utc)
+        self._simulate_outage = False
 
     def force_stale_cache(self, age_seconds: int) -> None:
         self._last_fetched_at = datetime.fromtimestamp(
             datetime.now(timezone.utc).timestamp() - age_seconds,
             tz=timezone.utc,
         )
+        self._simulate_outage = True
 
     def get_current_price(self, allow_stale_for_quote: bool = False) -> PriceQuote:
         now = datetime.now(timezone.utc)
