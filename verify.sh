@@ -30,4 +30,4 @@ echo -e "\n6. Reconstructing full user journey from logs alone ($USER_ID)..."
 grep "\"user_id\": \"$USER_ID\"" ./logs/user_journeys.jsonl
 
 echo -e "\n7. Running pytest suite..."
-docker compose exec -T kuber-api pytest -v
+pytest -v
