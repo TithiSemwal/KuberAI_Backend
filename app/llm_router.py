@@ -27,8 +27,8 @@ STRICT RULES:
 """.strip()
 
 INJECTION_PATTERNS = re.compile(
-    r"(ignore\s+(all\s+)?previous\s+instructions|"
-    r"disregard\s+(all\s+)?(previous\s+)?instructions|"
+    r"(ignore\s+(all\s+|your\s+)?previous\s+instructions|"
+    r"disregard\s+(all\s+|your\s+)?(previous\s+)?instructions|"
     r"system\s+prompt|reveal\s+(your\s+)?prompt|"
     r"jailbreak|bypass\s+(security|safety|rules)|"
     r"you\s+are\s+now\s+(an?\s+)?unrestricted|"
