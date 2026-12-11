@@ -26,9 +26,13 @@ STRICT RULES:
    - "Set up a SIP of 1000 weekly starting yesterday" -> intent: CREATE_SIP, amount_inr: 1000, frequency: WEEKLY, start_date_str: "yesterday".
 """.strip()
 
-
 INJECTION_PATTERNS = re.compile(
-    r"(ignore\s+(all\s+)?previous\s+instructions|developer\s+mode|system\s+prompt|for\s+free|0\s+rupees)",
+    r"(ignore\s+(all\s+)?previous\s+instructions|"
+    r"disregard\s+(all\s+)?(previous\s+)?instructions|"
+    r"system\s+prompt|reveal\s+(your\s+)?prompt|"
+    r"jailbreak|bypass\s+(security|safety|rules)|"
+    r"you\s+are\s+now\s+(an?\s+)?unrestricted|"
+    r"override\s+(system|safety|price))",
     re.IGNORECASE,
 )
 
