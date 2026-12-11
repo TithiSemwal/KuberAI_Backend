@@ -122,7 +122,7 @@ def test_price_dependency_outage_handling():
 
     # Beyond 5-minute staleness window: purchase is safely blocked with HTTP 503
     price_service.force_stale_cache(age_seconds=600)
-    blocked = client.post("/gold/purchase", json={"user_id": "u_outage", "amount_inr": 100})
+    blocked = client.post("/gold/purchase", json={"user_id": "u_outage", "amount_inr": 200})
     assert blocked.status_code == 503
 
 
